@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import 'flowbite';
+
+@plugin "flowbite-react/plugin/tailwindcss";
+@source "../.flowbite-react/class-list.json";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+*{
+      font-family: "Playfair Display", serif;
+
+}
+.btn-slide-fill {
+  position: relative;
+  overflow: hidden;
+  transition: color 0.4s ease;
+  z-index: 0;
+}
+
+.btn-slide-fill::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0;
+  background-color: #0d9488;
+  z-index: -1;
+  transition: width 0.4s ease;
+}
+
+.btn-slide-fill:hover::before {
+  width: 100%;
+}
+
+.btn-slide-fill:hover {
+  color: white;
+  font-weight: bold;
+}
+/* body{
+    background-color: #10be9e19;
+} */
+
+
+/* App.css or global.css */
+
+body {
+  @apply bg-white text-black transition-colors duration-500;
+}
+
+html.dark body {
+  @apply bg-gray-900 text-white;
+}
